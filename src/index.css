@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #fafbfd;
+  --bg-section-alt: #f3f6fb;
+  --bg-header: rgba(250, 251, 253, 0.85);
+  --bg-mobile-drawer: rgba(250, 251, 253, 0.98);
+  --bg-modal: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-body: #334155;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Slightly lighter dark slate-charcoal background */
+  --bg-canvas: #131722;
+  --bg-section-alt: #171c29;
+  --bg-header: rgba(19, 23, 34, 0.85);
+  --bg-mobile-drawer: rgba(23, 28, 41, 0.98);
+  --bg-modal: #1b2131;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --text-primary: #f4f4f5;
+  --text-body: #cbd5e1;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print styling for Resume Preview modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body > #root > :not([data-print-resume="true"]) {
+    display: none !important;
+  }
+
+  [data-print-hidden="true"] {
+    display: none !important;
+  }
+}
