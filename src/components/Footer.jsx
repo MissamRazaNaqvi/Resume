@@ -1,3 +1,4 @@
+import SpotlightSection from './SpotlightSection';
 import { portfolioData } from '../data/portfolio';
 
 const FOOTER_LINKS = [
@@ -12,7 +13,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--bg-canvas)] py-10">
+    <SpotlightSection as="footer" className="bg-[var(--bg-canvas)] py-7">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
         <div className="flex flex-col items-center gap-1 sm:items-start">
           <a
@@ -45,6 +46,6 @@ export default function Footer() {
           &copy; {currentYear} {personal.name}. All rights reserved.
         </p>
       </div>
-    </footer>
+    </SpotlightSection>
   );
 }

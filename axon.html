@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXON..</title>
+    <meta
+      name="description"
+      content="AXON is a motion research studio: an open logbook of real-time rendering studies in particles, fluids and signed surfaces."
+    />
+    <style>
+      :root {
+        --accent: #aa88ff;
+        --text: #dddddd;
+        --muted: #8a8a8a;
+        --chip: #1c1c1c;
+        --line: #2a2a2a;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+        color: var(--text);
+        font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+        font-size: 13px;
+        line-height: 1.35;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      canvas#bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 0;
+      }
+
+      .ui {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Brand */
+      .brand {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        mix-blend-mode: plus-lighter;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .brand-name {
+        font-size: 20px;
+        line-height: 1.1;
+        color: #ffffff;
+        font-weight: 400;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        line-height: 1.2;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* Counter */
+      .counter {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #0a0a0a;
+        color: #ffffff;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        mix-blend-mode: plus-lighter;
+      }
+
+      /* Tags */
+      .tags {
+        position: absolute;
+        top: 120px;
+        left: 24px;
+        width: 320px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        pointer-events: auto;
+      }
+
+      .chip {
+        appearance: none;
+        border: 0;
+        font: inherit;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        background: var(--chip);
+        color: #cfcfcf;
+        padding: 5px 9px;
+        font-size: 11px;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .chip:hover {
+        color: #ffffff;
+      }
+
+      .chip.is-active {
+        background: #e6e6e6;
+        color: #000000;
+      }
+
+      /* Video Card List (opaque, no blend) */
+      .list {
+        position: absolute;
+        top: 250px;
+        left: 24px;
+        bottom: 0;
+        width: 320px;
+        overflow-y: auto;
+        scrollbar-width: none;
+        pointer-events: auto;
+      }
+
+      .list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .card {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .thumb {
+        width: 100%;
+        height: 160px;
+        border-radius: 2px;
+        background: #0a0a0a;
+        overflow: hidden;
+      }
+
+      .thumb video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .meta-left {
+        color: #ffffff;
+        white-space: pre-line;
+      }
+
+      .meta-right {
+        color: var(--muted);
+        text-align: right;
+        white-space: pre-line;
+      }
+
+      /* Text Column */
+      .about {
+        position: absolute;
+        right: 90px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 380px;
+        mix-blend-mode: plus-lighter;
+      }
+
+      .about-block + .about-block {
+        margin-top: 2.2em;
+      }
+
+      .about h2 {
+        margin: 0 0 1em;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--accent);
+      }
+
+      .about p {
+        margin: 0 0 1em;
+        text-align: justify;
+        color: var(--text);
+      }
+
+      .about p:last-child {
+        margin-bottom: 0;
+      }
+
+      .about ul {
+        margin: 0;
+        padding: 0;
+        list-style: disc inside;
+        color: var(--text);
+      }
+
+      .about li + li {
+        margin-top: 2px;
+      }
+
+      .about a {
+        display: block;
+        color: var(--text);
+        text-decoration: underline;
+        margin: 4px 0;
+        pointer-events: auto;
+        transition: opacity 300ms ease;
+      }
+
+      .about a:hover {
+        opacity: 0.7;
+      }
+
+      @media (max-width: 1100px) {
+        .about {
+          right: 24px;
+          width: 320px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .list,
+        .tags {
+          display: none;
+        }
+
+        .about {
+          left: 24px;
+          right: 24px;
+          bottom: 24px;
+          top: auto;
+          width: auto;
+          transform: none;
+        }
+
+        .about p {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <div class="ui">
+      <div class="brand">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 40 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="20"
+            cy="20"
+            r="18.5"
+            stroke="#ffffff"
+            stroke-width="1.6"
+          />
+          <polygon
+            fill="#ffffff"
+            points="20,7.5 22.4,14.2 28.8,11.2 25.8,17.6 32.5,20 25.8,22.4 28.8,28.8 22.4,25.8 20,32.5 17.6,25.8 11.2,28.8 14.2,22.4 7.5,20 14.2,17.6 11.2,11.2 17.6,14.2"
+          />
+        </svg>
+        <div>
+          <div class="brand-name">AXON</div>
+          <div class="brand-sub">Motion research</div>
+        </div>
+      </div>
+
+      <div class="counter" aria-label="Study index">07</div>
+
+      <div class="tags" id="tagChips" role="group" aria-label="Study filters">
+        <button type="button" class="chip is-active">All</button>
+        <button type="button" class="chip">Light</button>
+        <button type="button" class="chip">Physics</button>
+        <button type="button" class="chip">Fluids</button>
+        <button type="button" class="chip">Grid</button>
+        <button type="button" class="chip">Audio</button>
+        <button type="button" class="chip">Volumes</button>
+        <button type="button" class="chip">Particles</button>
+        <button type="button" class="chip">Capture</button>
+        <button type="button" class="chip">Render</button>
+      </div>
+
+      <div class="list" aria-label="Motion studies">
+        <article class="card">
+          <div class="thumb">
+            <video
+              src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="meta">
+            <div class="meta-left">Lattices&#10;zone</div>
+            <div class="meta-right">Ambient light&#10;study</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <video
+              src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="meta">
+            <div class="meta-left">Prism&#10;shell</div>
+            <div class="meta-right">Dispersion hero&#10;render</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <video
+              src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="meta">
+            <div class="meta-left">Nebular&#10;loop</div>
+            <div class="meta-right">Procedural hero&#10;sequence</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <video
+              src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="meta">
+            <div class="meta-left">Fall&#10;forward</div>
+            <div class="meta-right">Dolly track&#10;study</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="about" aria-label="Studio notes">
+        <section class="about-block">
+          <h2>[info]</h2>
+          <p>
+            Studies are published as they are built and may not run on every
+            device.
+          </p>
+        </section>
+
+        <section class="about-block">
+          <h2>[aims]</h2>
+          <p>
+            An open logbook of real-time rendering research: surfaces, fluids,
+            fields, and the little tools we build to shape them.
+          </p>
+          <p>
+            It is here to keep the work in view and to give each new project a
+            place to grow.
+          </p>
+        </section>
+
+        <section class="about-block">
+          <h2>[exploring]</h2>
+          <ul>
+            <li>Signed surfaces</li>
+            <li>Cursor turbulence</li>
+            <li>Compute passes</li>
+            <li>Type in 3D space</li>
+          </ul>
+        </section>
+
+        <section class="about-block">
+          <h2>[connect]</h2>
+          <a href="#">Index -&gt; AXON</a>
+          <a href="mailto:hello@axonlab.dev">Mail -&gt; hello@axonlab.dev</a>
+        </section>
+      </aside>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"
+      integrity="sha384-eWPGgBROV7OvRpuavxpzaTSoHT/gkcVjZ94JzXW7WDFZB9qEb4Q9k+8bfx/c1rTM"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (function () {
+        /* ----------------------------------------
+           Tag Chip Toggle
+           ---------------------------------------- */
+        const tagContainer = document.getElementById("tagChips");
+        const chips = Array.from(tagContainer.querySelectorAll(".chip"));
+        chips.forEach((chip) => {
+          chip.addEventListener("click", function () {
+            chips.forEach((c) => c.classList.remove("is-active"));
+            chip.classList.add("is-active");
+          });
+        });
+
+        /* ----------------------------------------
+           WebGL + Three.js Initialization
+           ---------------------------------------- */
+        if (typeof THREE === "undefined") return;
+
+        const canvas = document.getElementById("bg");
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          antialias: false,
+          powerPreference: "high-performance",
+        });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 1);
+
+        const gl = renderer.getContext();
+        const hasFloatColor = renderer.capabilities.isWebGL2
+          ? !!gl.getExtension("EXT_color_buffer_float")
+          : !!gl.getExtension("OES_texture_float");
+        const hasHalfFloatColor = renderer.capabilities.isWebGL2
+          ? !!gl.getExtension("EXT_color_buffer_half_float") || hasFloatColor
+          : !!gl.getExtension("EXT_color_buffer_half_float") ||
+            !!gl.getExtension("OES_texture_half_float");
+        const hasHalfFloatLinear = renderer.capabilities.isWebGL2
+          ? !!gl.getExtension("OES_texture_half_float_linear") || true
+          : !!gl.getExtension("OES_texture_half_float_linear");
+
+        const simType = hasFloatColor ? THREE.FloatType : THREE.HalfFloatType;
+        const fluidType = hasHalfFloatColor
+          ? THREE.HalfFloatType
+          : THREE.UnsignedByteType;
+        const fluidFilter =
+          fluidType === THREE.HalfFloatType && !hasHalfFloatLinear
+            ? THREE.NearestFilter
+            : THREE.LinearFilter;
+
+        const scene = new THREE.Scene();
+        const baseCamPos = new THREE.Vector3(-1.17, 0, 6);
+        const camera = new THREE.PerspectiveCamera(
+          30,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000
+        );
+        camera.position.copy(baseCamPos);
+        camera.lookAt(0, 0, 0);
+
+        const group = new THREE.Group();
+        group.position.set(0.343, 0.16, -1);
+        group.rotation.set(
+          THREE.MathUtils.degToRad(-28.4),
+          THREE.MathUtils.degToRad(390),
+          THREE.MathUtils.degToRad(4.92)
+        );
+        group.scale.set(5, 5, 6);
+        scene.add(group);
+        group.updateMatrixWorld(true);
+        camera.updateMatrixWorld(true);
+
+        /* ----------------------------------------
+           Embedded 64x64 Soft Grey Matcap PNG
+           ---------------------------------------- */
+        const MATCAP_DATA_URI =
+          "data:image/png;base64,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";
+
+        const matcapTex = new THREE.TextureLoader().load(MATCAP_DATA_URI);
+        matcapTex.minFilter = THREE.LinearFilter;
+        matcapTex.magFilter = THREE.LinearFilter;
+        matcapTex.wrapS = THREE.ClampToEdgeWrapping;
+        matcapTex.wrapT = THREE.ClampToEdgeWrapping;
+
+        /* ----------------------------------------
+           Fullscreen Ortho Pass Helper
+           ---------------------------------------- */
+        const quadScene = new THREE.Scene();
+        const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const quadGeo = new THREE.PlaneGeometry(2, 2);
+        const quadMesh = new THREE.Mesh(quadGeo, new THREE.MeshBasicMaterial());
+        quadScene.add(quadMesh);
+
+        function runPass(material, target) {
+          quadMesh.material = material;
+          renderer.setRenderTarget(target);
+          renderer.render(quadScene, quadCam);
+          renderer.setRenderTarget(null);
+        }
+
+        /* ----------------------------------------
+           Fluid Simulation (256 sim, 512 dye)
+           ---------------------------------------- */
+        const SIM_RES = 256;
+        const DYE_RES = 512;
+        const FLUID_DT = 1 / 60;
+        const VEL_DISS = 0.98;
+        const DENS_DISS = 0.97;
+        const PRESS_DISS = 0.95;
+        const PRESS_ITERS = 5;
+        const CURL_STRENGTH = 30;
+
+        function createDoubleFBO(w, h, type, filter) {
+          const opts = {
+            type: type,
+            format: THREE.RGBAFormat,
+            minFilter: filter,
+            magFilter: filter,
+            wrapS: THREE.ClampToEdgeWrapping,
+            wrapT: THREE.ClampToEdgeWrapping,
+            depthBuffer: false,
+            stencilBuffer: false,
+          };
+          let a = new THREE.WebGLRenderTarget(w, h, opts);
+          let b = new THREE.WebGLRenderTarget(w, h, opts);
+          return {
+            get read() {
+              return a;
+            },
+            get write() {
+              return b;
+            },
+            swap: function () {
+              const t = a;
+              a = b;
+              b = t;
+            },
+          };
+        }
+
+        function createSingleFBO(w, h, type, filter) {
+          return new THREE.WebGLRenderTarget(w, h, {
+            type: type,
+            format: THREE.RGBAFormat,
+            minFilter: filter,
+            magFilter: filter,
+            wrapS: THREE.ClampToEdgeWrapping,
+            wrapT: THREE.ClampToEdgeWrapping,
+            depthBuffer: false,
+            stencilBuffer: false,
+          });
+        }
+
+        const velocityFBO = createDoubleFBO(SIM_RES, SIM_RES, fluidType, fluidFilter);
+        const densityFBO = createDoubleFBO(DYE_RES, DYE_RES, fluidType, fluidFilter);
+        const pressureFBO = createDoubleFBO(SIM_RES, SIM_RES, fluidType, fluidFilter);
+        const curlFBO = createSingleFBO(SIM_RES, SIM_RES, fluidType, THREE.NearestFilter);
+        const divergenceFBO = createSingleFBO(
+          SIM_RES,
+          SIM_RES,
+          fluidType,
+          THREE.NearestFilter
+        );
+        let maskFBO = createSingleFBO(
+          Math.max(1, window.innerWidth),
+          Math.max(1, window.innerHeight),
+          fluidType,
+          fluidFilter
+        );
+
+        const baseQuadVert = `
+          varying vec2 vUv;
+          varying vec2 vL;
+          varying vec2 vR;
+          varying vec2 vT;
+          varying vec2 vB;
+          uniform vec2 texelSize;
+          void main() {
+            vUv = uv;
+            vL = vUv - vec2(texelSize.x, 0.0);
+            vR = vUv + vec2(texelSize.x, 0.0);
+            vT = vUv + vec2(0.0, texelSize.y);
+            vB = vUv - vec2(0.0, texelSize.y);
+            gl_Position = vec4(position.xy, 0.0, 1.0);
+          }
+        `;
+
+        const simTexel = new THREE.Vector2(1 / SIM_RES, 1 / SIM_RES);
+        const dyeTexel = new THREE.Vector2(1 / DYE_RES, 1 / DYE_RES);
+
+        const splatMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            uniform sampler2D uTarget;
+            uniform float uAspect;
+            uniform vec3 uColor;
+            uniform vec2 uPrev;
+            uniform vec2 uCurr;
+            uniform float uRadius;
+            uniform float uAdditive;
+
+            float distToSegment(vec2 p, vec2 a, vec2 b) {
+              vec2 pa = p - a;
+              vec2 ba = b - a;
+              float denom = dot(ba, ba);
+              float h = denom > 1e-6 ? clamp(dot(pa, ba) / denom, 0.0, 1.0) : 0.0;
+              return length(pa - ba * h);
+            }
+
+            void main() {
+              vec2 p = vUv;
+              vec2 a = uPrev;
+              vec2 b = uCurr;
+              p.x *= uAspect;
+              a.x *= uAspect;
+              b.x *= uAspect;
+              float d = distToSegment(p, a, b);
+              float r = max(1e-5, uRadius * uRadius * 0.25);
+              float splat = exp(-(d * d) / r);
+              vec3 base = texture2D(uTarget, vUv).xyz;
+              vec3 added = splat * uColor;
+              vec3 res = mix(max(base, added), base + added, uAdditive);
+              gl_FragColor = vec4(res, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uTarget: { value: null },
+            uAspect: { value: window.innerWidth / window.innerHeight },
+            uColor: { value: new THREE.Vector3() },
+            uPrev: { value: new THREE.Vector2(0.5, 0.5) },
+            uCurr: { value: new THREE.Vector2(0.5, 0.5) },
+            uRadius: { value: 0.05 },
+            uAdditive: { value: 1.0 },
+          },
+        });
+
+        const curlMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vL;
+            varying vec2 vR;
+            varying vec2 vT;
+            varying vec2 vB;
+            uniform sampler2D uVelocity;
+            void main() {
+              float L = texture2D(uVelocity, vL).y;
+              float R = texture2D(uVelocity, vR).y;
+              float T = texture2D(uVelocity, vT).x;
+              float B = texture2D(uVelocity, vB).x;
+              float vorticity = R - L - T + B;
+              gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uVelocity: { value: null },
+          },
+        });
+
+        const vorticityMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            varying vec2 vL;
+            varying vec2 vR;
+            varying vec2 vT;
+            varying vec2 vB;
+            uniform sampler2D uVelocity;
+            uniform sampler2D uCurl;
+            uniform float uCurlStrength;
+            uniform float uDt;
+            void main() {
+              float L = texture2D(uCurl, vL).x;
+              float R = texture2D(uCurl, vR).x;
+              float T = texture2D(uCurl, vT).x;
+              float B = texture2D(uCurl, vB).x;
+              float C = texture2D(uCurl, vUv).x;
+              vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+              force /= length(force) + 0.0001;
+              force *= uCurlStrength * C;
+              force.y *= -1.0;
+              vec2 vel = texture2D(uVelocity, vUv).xy;
+              gl_FragColor = vec4(vel + force * uDt, 0.0, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uVelocity: { value: null },
+            uCurl: { value: null },
+            uCurlStrength: { value: CURL_STRENGTH },
+            uDt: { value: FLUID_DT },
+          },
+        });
+
+        const divergenceMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            varying vec2 vL;
+            varying vec2 vR;
+            varying vec2 vT;
+            varying vec2 vB;
+            uniform sampler2D uVelocity;
+            void main() {
+              float L = texture2D(uVelocity, vL).x;
+              float R = texture2D(uVelocity, vR).x;
+              float T = texture2D(uVelocity, vT).y;
+              float B = texture2D(uVelocity, vB).y;
+              vec2 C = texture2D(uVelocity, vUv).xy;
+              if (vL.x < 0.0) L = -C.x;
+              if (vR.x > 1.0) R = -C.x;
+              if (vT.y > 1.0) T = -C.y;
+              if (vB.y < 0.0) B = -C.y;
+              float div = 0.5 * (R - L + T - B);
+              gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uVelocity: { value: null },
+          },
+        });
+
+        const clearMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            uniform sampler2D uTexture;
+            uniform float uValue;
+            void main() {
+              gl_FragColor = uValue * texture2D(uTexture, vUv);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uTexture: { value: null },
+            uValue: { value: PRESS_DISS },
+          },
+        });
+
+        const pressureMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            varying vec2 vL;
+            varying vec2 vR;
+            varying vec2 vT;
+            varying vec2 vB;
+            uniform sampler2D uPressure;
+            uniform sampler2D uDivergence;
+            void main() {
+              float L = texture2D(uPressure, vL).x;
+              float R = texture2D(uPressure, vR).x;
+              float T = texture2D(uPressure, vT).x;
+              float B = texture2D(uPressure, vB).x;
+              float div = texture2D(uDivergence, vUv).x;
+              float pressure = (L + R + B + T - div) * 0.25;
+              gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uPressure: { value: null },
+            uDivergence: { value: null },
+          },
+        });
+
+        const gradSubMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            varying vec2 vL;
+            varying vec2 vR;
+            varying vec2 vT;
+            varying vec2 vB;
+            uniform sampler2D uPressure;
+            uniform sampler2D uVelocity;
+            void main() {
+              float L = texture2D(uPressure, vL).x;
+              float R = texture2D(uPressure, vR).x;
+              float T = texture2D(uPressure, vT).x;
+              float B = texture2D(uPressure, vB).x;
+              vec2 vel = texture2D(uVelocity, vUv).xy;
+              vel.xy -= vec2(R - L, T - B);
+              gl_FragColor = vec4(vel, 0.0, 1.0);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uPressure: { value: null },
+            uVelocity: { value: null },
+          },
+        });
+
+        const advectMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            uniform sampler2D uVelocity;
+            uniform sampler2D uSource;
+            uniform vec2 uSimTexelSize;
+            uniform float uDt;
+            uniform float uDissipation;
+            void main() {
+              vec2 coord = vUv - uDt * texture2D(uVelocity, vUv).xy * uSimTexelSize;
+              gl_FragColor = uDissipation * texture2D(uSource, coord);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: simTexel },
+            uVelocity: { value: null },
+            uSource: { value: null },
+            uSimTexelSize: { value: simTexel },
+            uDt: { value: FLUID_DT },
+            uDissipation: { value: VEL_DISS },
+          },
+        });
+
+        const displayMaskMat = new THREE.ShaderMaterial({
+          vertexShader: baseQuadVert,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            uniform sampler2D uDensity;
+            void main() {
+              vec3 c = texture2D(uDensity, vUv).rgb;
+              float a = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
+              gl_FragColor = vec4(a, a, a, a);
+            }
+          `,
+          uniforms: {
+            texelSize: { value: dyeTexel },
+            uDensity: { value: null },
+          },
+        });
+
+        /* ----------------------------------------
+           Particle Simulation & Render System
+           ---------------------------------------- */
+        const isMobile = window.innerWidth <= 760;
+        const TEX_SIZE = isMobile ? 128 : 512;
+        const PARTICLE_COUNT = TEX_SIZE * TEX_SIZE;
+
+        const originData = new Float32Array(PARTICLE_COUNT * 4);
+        const randomData = new Float32Array(PARTICLE_COUNT * 4);
+        const uvPosData = new Float32Array(PARTICLE_COUNT * 3);
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const i4 = i * 4;
+          const i3 = i * 3;
+          originData[i4] = Math.random() * 2 - 1;
+          originData[i4 + 1] = Math.random() * 2 - 1;
+          originData[i4 + 2] = Math.random() * 2 - 1;
+          originData[i4 + 3] = 1.0;
+
+          randomData[i4] = Math.random();
+          randomData[i4 + 1] = Math.random();
+          randomData[i4 + 2] = Math.random();
+          randomData[i4 + 3] = Math.random();
+
+          const ix = i % TEX_SIZE;
+          const iy = Math.floor(i / TEX_SIZE);
+          uvPosData[i3] = (ix + 0.5) / TEX_SIZE;
+          uvPosData[i3 + 1] = (iy + 0.5) / TEX_SIZE;
+          uvPosData[i3 + 2] = 0;
+        }
+
+        const originTex = new THREE.DataTexture(
+          originData,
+          TEX_SIZE,
+          TEX_SIZE,
+          THREE.RGBAFormat,
+          THREE.FloatType
+        );
+        originTex.minFilter = THREE.NearestFilter;
+        originTex.magFilter = THREE.NearestFilter;
+        originTex.needsUpdate = true;
+
+        const randomTex = new THREE.DataTexture(
+          randomData,
+          TEX_SIZE,
+          TEX_SIZE,
+          THREE.RGBAFormat,
+          THREE.FloatType
+        );
+        randomTex.minFilter = THREE.NearestFilter;
+        randomTex.magFilter = THREE.NearestFilter;
+        randomTex.needsUpdate = true;
+
+        const posFBO = createDoubleFBO(
+          TEX_SIZE,
+          TEX_SIZE,
+          simType,
+          THREE.NearestFilter
+        );
+
+        const simMat = new THREE.ShaderMaterial({
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = vec4(position.xy, 0.0, 1.0);
+            }
+          `,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+
+            uniform sampler2D uPos;
+            uniform sampler2D uOrigin;
+            uniform sampler2D uRandom;
+            uniform sampler2D uFluidVelocity;
+            uniform sampler2D uFluidMask;
+
+            uniform float uTime;
+            uniform float uHz;
+            uniform float uInit;
+            uniform mat4 uProjViewMatrix;
+            uniform mat4 uModelMatrix;
+            uniform mat4 uNormalMatrix;
+
+            vec3 ssin(vec3 p) {
+              return sin(p);
+            }
+
+            vec3 curlNoise(vec3 p) {
+              const float e = 0.1;
+              vec3 dx = vec3(e, 0.0, 0.0);
+              vec3 dy = vec3(0.0, e, 0.0);
+              vec3 dz = vec3(0.0, 0.0, e);
+
+              // Bridson-style three sine-sum potentials
+              vec3 p1 = p * 2.1 + vec3(0.0, 1.3, 2.7);
+              vec3 p2 = p * 3.7 + vec3(4.1, 0.7, 1.9);
+
+              #define POT(q) vec3( \
+                sin((q).y * 1.7 + cos((q).z * 1.3)) + sin((q).z * 2.3 + (q).x * 0.9) * 0.5, \
+                sin((q).z * 1.9 + cos((q).x * 1.5)) + sin((q).x * 2.1 + (q).y * 1.1) * 0.5, \
+                sin((q).x * 1.6 + cos((q).y * 1.4)) + sin((q).y * 2.5 + (q).z * 0.8) * 0.5 \
+              )
+
+              vec3 a0 = POT(p1 - dx) + POT(p2 - dx) * 0.5;
+              vec3 a1 = POT(p1 + dx) + POT(p2 + dx) * 0.5;
+              vec3 b0 = POT(p1 - dy) + POT(p2 - dy) * 0.5;
+              vec3 b1 = POT(p1 + dy) + POT(p2 + dy) * 0.5;
+              vec3 c0 = POT(p1 - dz) + POT(p2 - dz) * 0.5;
+              vec3 c1 = POT(p1 + dz) + POT(p2 + dz) * 0.5;
+
+              float x = (b1.z - b0.z) - (c1.y - c0.y);
+              float y = (c1.x - c0.x) - (a1.z - a0.z);
+              float z = (a1.y - a0.y) - (b1.x - b0.x);
+
+              vec3 res = vec3(x, y, z) / (2.0 * e);
+              float len = length(res);
+              return len > 1e-6 ? res / len : vec3(0.0, 1.0, 0.0);
+            }
+
+            vec3 rotateQuat(vec3 v, vec4 q) {
+              return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
+            }
+
+            float sdfShape(vec3 p) {
+              if (length(p) > 0.8) {
+                return length(p) - 0.7;
+              }
+              p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);
+              p = rotateQuat(p, vec4(0.5, 0.5, 0.5, 0.5));
+
+              // Smooth sculpted twisted torus-like form with lobes (~0.7 across)
+              float twist = p.y * 2.6;
+              float ct = cos(twist);
+              float st = sin(twist);
+              vec3 tp = vec3(p.x * ct - p.z * st, p.y, p.x * st + p.z * ct);
+
+              float majorR = 0.30 + 0.045 * sin(tp.y * 4.5 + tp.x * 2.5);
+              float minorR = 0.095 + 0.028 * cos(tp.z * 5.0 - tp.y * 3.5);
+              vec2 q = vec2(length(tp.xz) - majorR, tp.y);
+              float d = length(q) - minorR;
+
+              // Soft sine-network organic surface undulation
+              float lobes =
+                sin(tp.x * 6.0) * sin(tp.y * 6.0) * sin(tp.z * 6.0) * 0.035 +
+                cos(tp.x * 3.2 - tp.z * 3.8) * 0.02;
+              return d + lobes;
+            }
+
+            vec3 sdfNormal(vec3 p) {
+              const float h = 0.001;
+              vec3 n = vec3(
+                sdfShape(p + vec3(h, 0.0, 0.0)) - sdfShape(p - vec3(h, 0.0, 0.0)),
+                sdfShape(p + vec3(0.0, h, 0.0)) - sdfShape(p - vec3(0.0, h, 0.0)),
+                sdfShape(p + vec3(0.0, 0.0, h)) - sdfShape(p - vec3(0.0, 0.0, h))
+              );
+              float l = length(n);
+              return l > 1e-6 ? n / l : vec3(0.0, 1.0, 0.0);
+            }
+
+            void main() {
+              vec3 origin = texture2D(uOrigin, vUv).xyz;
+              if (uInit > 0.5) {
+                gl_FragColor = vec4(origin, 1.0);
+                return;
+              }
+
+              vec3 pos = texture2D(uPos, vUv).xyz;
+
+              if (length(pos) > 0.7) {
+                pos /= 2.0;
+              }
+
+              pos += curlNoise(pos * 0.1 + uTime * 0.05) * 1.0 * 0.0002 * uHz;
+
+              vec3 gradient = sdfNormal(pos);
+              float sdf = sdfShape(pos);
+
+              vec3 normPos = length(pos) > 1e-6 ? normalize(pos) : vec3(0.0, 1.0, 0.0);
+              pos += cross(normPos, normalize(gradient)) * 0.0005;
+              pos += -gradient * sdf * 0.5;
+              pos += (origin - pos) * 0.0002 * uHz;
+
+              // Mouse fluid turbulence in projected screen UV
+              vec4 worldPos = uModelMatrix * vec4(pos, 1.0);
+              vec4 clipPos = uProjViewMatrix * worldPos;
+              if (abs(clipPos.w) > 1e-5) {
+                vec2 screenUV = (clipPos.xy / clipPos.w) * 0.5 + 0.5;
+                if (
+                  screenUV.x >= 0.0 && screenUV.x <= 1.0 &&
+                  screenUV.y >= 0.0 && screenUV.y <= 1.0
+                ) {
+                  vec2 vel = texture2D(uFluidVelocity, screenUV).xy;
+                  float dens = texture2D(uFluidMask, screenUV).r;
+                  vec3 flow = (uNormalMatrix * vec4(vel, 0.0, 0.0)).xyz;
+                  pos += flow * 0.0001 * uHz * 0.4 * dens;
+                }
+              }
+
+              gl_FragColor = vec4(pos, 1.0);
+            }
+          `,
+          uniforms: {
+            uPos: { value: null },
+            uOrigin: { value: originTex },
+            uRandom: { value: randomTex },
+            uFluidVelocity: { value: null },
+            uFluidMask: { value: null },
+            uTime: { value: 0 },
+            uHz: { value: 1 },
+            uInit: { value: 1 },
+            uProjViewMatrix: { value: new THREE.Matrix4() },
+            uModelMatrix: { value: new THREE.Matrix4() },
+            uNormalMatrix: { value: new THREE.Matrix4() },
+          },
+        });
+
+        // Initialize posFBO with origin random positions
+        runPass(simMat, posFBO.read);
+        simMat.uniforms.uInit.value = 0;
+
+        /* ----------------------------------------
+           Points Mesh & Render Shaders
+           ---------------------------------------- */
+        const pointsGeo = new THREE.BufferGeometry();
+        pointsGeo.setAttribute(
+          "position",
+          new THREE.BufferAttribute(uvPosData, 3)
+        );
+        pointsGeo.setAttribute(
+          "aRandom",
+          new THREE.BufferAttribute(randomData, 4)
+        );
+        pointsGeo.boundingSphere = new THREE.Sphere(
+          new THREE.Vector3(0, 0, 0),
+          100
+        );
+
+        const pointsMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthTest: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: `
+            attribute vec4 aRandom;
+            uniform sampler2D uPositions;
+            uniform float uDpr;
+
+            varying vec4 vRandom;
+            varying float vScale;
+
+            void main() {
+              vec3 pos = texture2D(uPositions, position.xy).xyz;
+              pos *= mix(1.0, 1.5, pow(aRandom.y, 150.0));
+
+              vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+              float distToCamera = length(mvPosition.xyz);
+              float scale = smoothstep(3.0, 15.0, distToCamera) * mix(0.5, 1.0, aRandom.z);
+
+              vRandom = aRandom;
+              vScale = scale;
+
+              float viewDistance = max(0.001, -mvPosition.z);
+              gl_PointSize = 0.04 * uDpr * 2.0 * scale * (1000.0 / viewDistance);
+              gl_Position = projectionMatrix * mvPosition;
+            }
+          `,
+          fragmentShader: `
+            precision highp float;
+            uniform sampler2D uMatcap;
+            uniform float uTime;
+
+            varying vec4 vRandom;
+            varying float vScale;
+
+            float blendSoftLight(float base, float blend) {
+              return (blend < 0.5)
+                ? (2.0 * base * blend + base * base * (1.0 - 2.0 * blend))
+                : (sqrt(base) * (2.0 * blend - 1.0) + 2.0 * base * (1.0 - blend));
+            }
+
+            vec3 blendSoftLight(vec3 base, vec3 blend) {
+              return vec3(
+                blendSoftLight(base.r, blend.r),
+                blendSoftLight(base.g, blend.g),
+                blendSoftLight(base.b, blend.b)
+              );
+            }
+
+            float blendOverlay(float base, float blend) {
+              return base < 0.5
+                ? (2.0 * base * blend)
+                : (1.0 - 2.0 * (1.0 - base) * (1.0 - blend));
+            }
+
+            vec3 blendOverlay(vec3 base, vec3 blend) {
+              return vec3(
+                blendOverlay(base.r, blend.r),
+                blendOverlay(base.g, blend.g),
+                blendOverlay(base.b, blend.b)
+              );
+            }
+
+            void main() {
+              vec2 uv = gl_PointCoord;
+              vec2 centered = uv - 0.5;
+              if (dot(centered, centered) > 0.25) discard;
+              if (vScale < 0.1) discard;
+
+              vec3 base = vec3(mix(0.0, 0.2, vRandom.x));
+              base = mix(base, vec3(0.6, 0.45, 1.0), pow(vRandom.z, 100.0));
+
+              float sparkle =
+                0.5 +
+                (0.4 + sin(uTime * 4.0 + vRandom.y * 20.0)) *
+                  pow(vRandom.z, 10.0) *
+                  2.5;
+
+              float angle = sin(uTime + vRandom.z * 20.0) * 0.5 + 1.0;
+              float cs = cos(angle);
+              float sn = sin(angle);
+              vec2 rotUv = vec2(
+                centered.x * cs - centered.y * sn,
+                centered.x * sn + centered.y * cs
+              ) + 0.5;
+
+              vec3 matcap = texture2D(uMatcap, clamp(rotUv, 0.0, 1.0)).rgb;
+
+              vec3 col = mix(base, blendSoftLight(base, matcap), 0.8);
+              col = mix(col, blendOverlay(col, matcap), 0.2);
+              col *= sparkle;
+
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `,
+          uniforms: {
+            uPositions: { value: posFBO.read.texture },
+            uMatcap: { value: matcapTex },
+            uTime: { value: 0 },
+            uDpr: { value: dpr },
+          },
+        });
+
+        const points = new THREE.Points(pointsGeo, pointsMat);
+        points.frustumCulled = false;
+        group.add(points);
+
+        /* ----------------------------------------
+           Pointer & Touch Tracking
+           ---------------------------------------- */
+        const mouse = {
+          x: window.innerWidth * 0.5,
+          y: window.innerHeight * 0.5,
+          prevX: window.innerWidth * 0.5,
+          prevY: window.innerHeight * 0.5,
+          hasMoved: false,
+          lastSplatTime: 0,
+        };
+
+        function updatePointer(clientX, clientY) {
+          if (!mouse.hasMoved) {
+            mouse.prevX = clientX;
+            mouse.prevY = clientY;
+            mouse.hasMoved = true;
+          }
+          mouse.x = clientX;
+          mouse.y = clientY;
+        }
+
+        window.addEventListener(
+          "pointermove",
+          function (e) {
+            updatePointer(e.clientX, e.clientY);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "touchstart",
+          function (e) {
+            if (e.touches && e.touches[0]) {
+              mouse.prevX = e.touches[0].clientX;
+              mouse.prevY = e.touches[0].clientY;
+              updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "touchmove",
+          function (e) {
+            if (e.touches && e.touches[0]) {
+              updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        /* ----------------------------------------
+           Resize Handling
+           ---------------------------------------- */
+        window.addEventListener("resize", function () {
+          const w = Math.max(1, window.innerWidth);
+          const h = Math.max(1, window.innerHeight);
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          renderer.setPixelRatio(nextDpr);
+          renderer.setSize(w, h);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+
+          pointsMat.uniforms.uDpr.value = nextDpr;
+          splatMat.uniforms.uAspect.value = w / h;
+
+          maskFBO.dispose();
+          maskFBO = createSingleFBO(w, h, fluidType, fluidFilter);
+        });
+
+        /* ----------------------------------------
+           Helpers & Main Loop
+           ---------------------------------------- */
+        function clampMap(val, inMin, inMax, outMin, outMax) {
+          const t = Math.max(
+            0,
+            Math.min(1, (val - inMin) / Math.max(1e-6, inMax - inMin))
+          );
+          return outMin + (outMax - outMin) * t;
+        }
+
+        const projViewMat = new THREE.Matrix4();
+        const camTarget = new THREE.Vector3();
+        let lastTime = performance.now();
+
+        function stepFluid(now) {
+          const w = Math.max(1, window.innerWidth);
+          const h = Math.max(1, window.innerHeight);
+          const dx = mouse.x - mouse.prevX;
+          const dy = mouse.y - mouse.prevY;
+          const len = Math.hypot(dx, dy);
+
+          if (len > 0.01 && mouse.hasMoved) {
+            const mobileNow = w <= 760;
+            const radiusPx =
+              clampMap(len, 0, 5, 0, 60) * 0.6 * (mobileNow ? 0.8 : 1.0);
+            const forceMult = clampMap(len, 0, 15, 0, 10);
+
+            const startX =
+              now - mouse.lastSplatTime > 50 ? mouse.x : mouse.prevX;
+            const startY =
+              now - mouse.lastSplatTime > 50 ? mouse.y : mouse.prevY;
+
+            const prevUV = new THREE.Vector2(startX / w, 1 - startY / h);
+            const currUV = new THREE.Vector2(mouse.x / w, 1 - mouse.y / h);
+
+            // Velocity splat (additive)
+            splatMat.uniforms.texelSize.value = simTexel;
+            splatMat.uniforms.uTarget.value = velocityFBO.read.texture;
+            splatMat.uniforms.uAspect.value = w / h;
+            splatMat.uniforms.uPrev.value.copy(prevUV);
+            splatMat.uniforms.uCurr.value.copy(currUV);
+            splatMat.uniforms.uRadius.value = radiusPx / 200;
+            splatMat.uniforms.uColor.value.set(
+              dx * forceMult,
+              -dy * forceMult,
+              1.0
+            );
+            splatMat.uniforms.uAdditive.value = 1.0;
+            runPass(splatMat, velocityFBO.write);
+            velocityFBO.swap();
+
+            // Density splat (white)
+            splatMat.uniforms.texelSize.value = dyeTexel;
+            splatMat.uniforms.uTarget.value = densityFBO.read.texture;
+            splatMat.uniforms.uColor.value.set(1.0, 1.0, 1.0);
+            splatMat.uniforms.uAdditive.value = 0.0;
+            runPass(splatMat, densityFBO.write);
+            densityFBO.swap();
+
+            mouse.lastSplatTime = now;
+          }
+
+          mouse.prevX = mouse.x;
+          mouse.prevY = mouse.y;
+
+          // Curl -> Vorticity -> Divergence -> Pressure -> GradSub -> Advect
+          curlMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          runPass(curlMat, curlFBO);
+
+          vorticityMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          vorticityMat.uniforms.uCurl.value = curlFBO.texture;
+          runPass(vorticityMat, velocityFBO.write);
+          velocityFBO.swap();
+
+          divergenceMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          runPass(divergenceMat, divergenceFBO);
+
+          clearMat.uniforms.uTexture.value = pressureFBO.read.texture;
+          runPass(clearMat, pressureFBO.write);
+          pressureFBO.swap();
+
+          pressureMat.uniforms.uDivergence.value = divergenceFBO.texture;
+          for (let i = 0; i < PRESS_ITERS; i++) {
+            pressureMat.uniforms.uPressure.value = pressureFBO.read.texture;
+            runPass(pressureMat, pressureFBO.write);
+            pressureFBO.swap();
+          }
+
+          gradSubMat.uniforms.uPressure.value = pressureFBO.read.texture;
+          gradSubMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          runPass(gradSubMat, velocityFBO.write);
+          velocityFBO.swap();
+
+          // Advect velocity
+          advectMat.uniforms.texelSize.value = simTexel;
+          advectMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          advectMat.uniforms.uSource.value = velocityFBO.read.texture;
+          advectMat.uniforms.uDissipation.value = VEL_DISS;
+          runPass(advectMat, velocityFBO.write);
+          velocityFBO.swap();
+
+          // Advect density
+          advectMat.uniforms.texelSize.value = dyeTexel;
+          advectMat.uniforms.uVelocity.value = velocityFBO.read.texture;
+          advectMat.uniforms.uSource.value = densityFBO.read.texture;
+          advectMat.uniforms.uDissipation.value = DENS_DISS;
+          runPass(advectMat, densityFBO.write);
+          densityFBO.swap();
+
+          // Display mask to viewport-sized target
+          displayMaskMat.uniforms.uDensity.value = densityFBO.read.texture;
+          runPass(displayMaskMat, maskFBO);
+        }
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          const timeSec = now / 1000;
+          const hz = dt * 60;
+
+          // Gaze camera
+          const w = Math.max(1, window.innerWidth);
+          const h = Math.max(1, window.innerHeight);
+          const nx = (mouse.x / w) * 2 - 1;
+          const ny = (mouse.y / h) * 2 - 1;
+          camTarget.set(
+            baseCamPos.x + nx * -1,
+            baseCamPos.y + ny * 2,
+            baseCamPos.z
+          );
+          camera.position.lerp(camTarget, 0.05);
+          camera.lookAt(0, 0, 0);
+          camera.updateMatrixWorld(true);
+
+          // Step GPU fluid
+          stepFluid(now);
+
+          // Step GPU particles
+          projViewMat.multiplyMatrices(
+            camera.projectionMatrix,
+            camera.matrixWorldInverse
+          );
+          simMat.uniforms.uPos.value = posFBO.read.texture;
+          simMat.uniforms.uFluidVelocity.value = velocityFBO.read.texture;
+          simMat.uniforms.uFluidMask.value = maskFBO.texture;
+          simMat.uniforms.uTime.value = timeSec;
+          simMat.uniforms.uHz.value = hz;
+          simMat.uniforms.uProjViewMatrix.value.copy(projViewMat);
+          simMat.uniforms.uModelMatrix.value.copy(group.matrixWorld);
+          simMat.uniforms.uNormalMatrix.value.copy(camera.matrixWorld);
+          runPass(simMat, posFBO.write);
+          posFBO.swap();
+
+          // Render point cloud
+          pointsMat.uniforms.uPositions.value = posFBO.read.texture;
+          pointsMat.uniforms.uTime.value = timeSec;
+          renderer.setRenderTarget(null);
+          renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(animate);
+      })();
+    </script>
+  </body>
+</html>

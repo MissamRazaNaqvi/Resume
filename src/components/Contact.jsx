@@ -12,6 +12,7 @@ import {
   Send,
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import SpotlightSection from './SpotlightSection';
 import { portfolioData } from '../data/portfolio';
 
 const INITIAL_FORM = {
@@ -144,9 +145,9 @@ export default function Contact() {
   };
 
   return (
-    <section
+    <SpotlightSection
       id="contact"
-      className="border-b border-slate-200/70 bg-[var(--bg-section-alt)] py-16 dark:border-white/[0.07] sm:py-20 lg:py-24"
+      className="border-b border-slate-200/70 bg-[var(--bg-section-alt)] py-11 dark:border-white/[0.07] sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -163,17 +164,17 @@ export default function Contact() {
           subtitle={contactSection.description}
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Unboxed Direct Contact Info & Profiles */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4 }}
-            className="min-w-0 space-y-8 lg:col-span-5"
+            transition={{ duration: 0.35 }}
+            className="min-w-0 space-y-6 lg:col-span-5"
           >
             <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-white/[0.08] dark:border-white/[0.08]">
-              <div className="flex items-center justify-between gap-3 py-4">
+              <div className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-blue-500/[0.05] dark:hover:bg-white/[0.03]">
                 <div className="flex min-w-0 items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                   <div className="min-w-0">
@@ -202,7 +203,7 @@ export default function Contact() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-3 py-4">
+              <div className="flex items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-blue-500/[0.05] dark:hover:bg-white/[0.03]">
                 <Phone className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
@@ -217,7 +218,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 py-4">
+              <div className="flex items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-blue-500/[0.05] dark:hover:bg-white/[0.03]">
                 <MapPin className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-zinc-400">
@@ -271,7 +272,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)] dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-none sm:p-8 lg:col-span-7"
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)] transition-all duration-300 hover:border-blue-500/35 focus-within:border-blue-500/45 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-none dark:hover:border-blue-400/30 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -357,7 +358,7 @@ export default function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   required
                   maxLength={2500}
                   value={formState.message}
@@ -405,6 +406,6 @@ export default function Contact() {
           </motion.div>
         </div>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }

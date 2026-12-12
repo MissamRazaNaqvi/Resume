@@ -7,7 +7,7 @@ export const portfolioData = {
   personal: {
     logo: 'MN.',
     name: 'Missam Naqvi',
-    roleLine: 'Software Developer | React.js | Next.js | MERN Stack | AI',
+    roleLine: 'Software Developer · React.js · Next.js · MERN · AI',
     location: 'Ahmedabad, Gujarat, India',
     shortLocation: 'Ahmedabad, India',
     experienceSummary: '3 Years of Software Development Experience',
@@ -18,16 +18,9 @@ export const portfolioData = {
     heroHeadingLine1: 'Building Digital Experiences',
     heroHeadingLine2: 'Through Code & Innovation.',
     heroDescription:
-      "I'm a Software Developer specializing in React.js, Next.js, and modern web technologies. I build scalable web applications, intuitive user experiences, and AI-powered solutions.",
-    heroTags: [
-      'React.js',
-      'Next.js',
-      'MERN Stack',
-      'Gemini API',
-      'Magento 2 / Hyvä',
-    ],
+      'Software Developer specializing in React.js, Next.js, MERN stack, Magento 2 / Hyvä, and Gemini AI — crafting fast, scalable web products.',
     summary:
-      'Software Developer with 3 years of experience building scalable, responsive, and performance-focused web applications. Experienced in React.js, Next.js, JavaScript, modern frontend architecture, REST API integration, reusable components, multilingual applications, and frontend optimization. Also experienced in Magento 2 and Hyvä frontend development, MERN stack applications, and AI-powered solutions using Gemini API.',
+      'Software Developer with 3 years of experience building scalable, responsive, and performance-focused web applications across React.js, Next.js, MERN stack, Magento 2 / Hyvä, and Gemini API.',
     contact: {
       email: 'missamnaqvi.work@gmail.com',
       phone: '+91 9327142122',
@@ -40,10 +33,8 @@ export const portfolioData = {
       github: 'https://github.com/MissamRazaNaqvi',
       linkedin: 'https://www.linkedin.com/in/missam-naqvi-32b2371b2/',
     },
-    // Place an actual PDF in /public (e.g., '/Missam_Naqvi_Resume.pdf') to enable direct PDF download.
-    // While null, the button opens a structured print-to-PDF Resume Preview modal.
     resumePdfUrl: '/Missam_Naqvi_Resume.pdf',
-    // Drop your photo as src/assets/profile.jpg (or .png/.webp) OR set a path like '/Missam_Naqvi.jpg' from public/
+    // Drop your photo as src/assets/profile.jpg (or .png/.webp) OR set a path like '/missam.jpg' from public/
     profileImage: null,
     // Optional form submission endpoint (e.g., Formspree). While null, Contact uses a direct mailto fallback.
     contactFormEndpoint: null,
@@ -61,32 +52,13 @@ export const portfolioData = {
   about: {
     heading: 'A Little About Me.',
     paragraphs: [
-      "I'm a Software Developer with 3 years of experience creating modern, responsive, and user-focused web applications.",
-      'My experience includes frontend development with React.js and Next.js, building reusable components, integrating REST APIs, optimizing performance, and developing multilingual interfaces.',
-      "I've also worked with Magento 2 and Hyvä frontend development and built full-stack applications using the MERN stack.",
-      "I'm particularly interested in AI-powered applications and combining modern web technologies with intelligent systems to solve real-world problems.",
+      'Over the past 3 years, I have focused on building clean, responsive, and maintainable web interfaces — from modular React.js and Next.js applications with REST APIs and multilingual support to Magento 2 and Hyvä e-commerce storefronts.',
+      'Beyond frontend engineering, I build full-stack MERN applications and explore practical AI integrations with the Gemini API to turn complex workflows into intuitive products.',
     ],
-    highlights: [
-      {
-        label: 'Experience',
-        value: '3 Years',
-        detail: 'Production web & frontend engineering',
-      },
-      {
-        label: 'Core Stack',
-        value: 'React & Next.js',
-        detail: 'MERN architecture & REST APIs',
-      },
-      {
-        label: 'E-Commerce',
-        value: 'Magento 2 / Hyvä',
-        detail: 'Storefronts, catalogs & responsive UI',
-      },
-      {
-        label: 'AI Solutions',
-        value: 'Gemini API',
-        detail: 'PDF parsing & intelligent workflows',
-      },
+    facts: [
+      { label: 'Location', value: 'Ahmedabad, India' },
+      { label: 'Availability', value: 'Open to immediate roles' },
+      { label: 'Focus', value: 'Frontend, MERN & AI' },
     ],
   },
 
@@ -96,17 +68,13 @@ export const portfolioData = {
       role: 'Software Developer',
       company: 'Krish TechnoLabs',
       location: 'Ahmedabad, India',
-      type: 'Full-Time Role',
+      type: 'Full-Time',
       // Add employment dates here when ready (e.g. '2023 – Present')
       period: '',
-      technologies: ['React.js', 'Next.js', 'JavaScript', 'Magento 2', 'REST APIs'],
       responsibilities: [
-        'Developed modern web application interfaces.',
-        'Worked with React.js, JavaScript, Next.js, and Magento 2.',
-        'Built reusable frontend components.',
-        'Integrated REST APIs.',
-        'Developed responsive and multilingual interfaces.',
-        'Improved frontend usability and performance.',
+        'Developed modern, responsive web interfaces using React.js, Next.js, JavaScript, and Magento 2.',
+        'Built reusable UI component libraries and integrated REST APIs for dynamic content.',
+        'Delivered multilingual web experiences with a focus on usability and frontend performance.',
       ],
     },
     {
@@ -114,28 +82,11 @@ export const portfolioData = {
       role: 'React.js Developer',
       company: 'GEEN – Saudi Arabia',
       location: 'Client Project',
-      type: 'Project Engagement',
-      // Add project dates here when ready
+      type: 'Project',
       period: '',
-      technologies: [
-        'React.js',
-        'Next.js',
-        'JavaScript',
-        'HTML5',
-        'CSS3',
-        'Tailwind CSS',
-        'Bootstrap',
-        'Redux Toolkit',
-        'REST APIs',
-      ],
       responsibilities: [
-        'Developed responsive corporate website interfaces using React.js, Next.js, JavaScript, HTML5, CSS3, and Tailwind CSS.',
-        'Built reusable and modular UI components.',
-        'Implemented responsive layouts using Tailwind CSS and Bootstrap.',
-        'Integrated REST APIs for dynamic content rendering.',
-        'Implemented multilingual website support.',
-        'Applied frontend performance optimization.',
-        'Used Redux Toolkit for centralized state management.',
+        'Built modular corporate interfaces in React.js, Next.js, Tailwind CSS, and Bootstrap.',
+        'Implemented multilingual support, Redux Toolkit state management, and REST API rendering.',
       ],
     },
     {
@@ -143,24 +94,11 @@ export const portfolioData = {
       role: 'Frontend Developer',
       company: 'Pulsar Measurement',
       location: 'Client Project',
-      type: 'Project Engagement',
-      // Add project dates here when ready
+      type: 'Project',
       period: '',
-      technologies: [
-        'Magento 2',
-        'Hyvä Theme',
-        'PHP',
-        'HTML5',
-        'CSS3',
-        'JavaScript',
-        'Tailwind CSS',
-      ],
       responsibilities: [
-        'Developed website frontend using Magento 2 and Hyvä.',
-        'Customized Hyvä templates, layouts, components, and styling.',
-        'Implemented responsive pages based on UI designs.',
-        'Worked on product catalogues, product detail pages, homepage, and industry-specific pages.',
-        'Improved frontend presentation and rendering.',
+        'Customized Magento 2 and Hyvä Theme templates, layouts, and Tailwind styling.',
+        'Delivered responsive homepage, product catalogue, PDP, and industry-specific pages.',
       ],
     },
   ],
@@ -168,8 +106,7 @@ export const portfolioData = {
   skills: [
     {
       id: 'frontend',
-      title: 'Frontend Development',
-      subtitle: 'Modern UI architecture, state management & responsive styling',
+      title: 'Frontend',
       items: [
         'React.js',
         'Next.js',
@@ -183,38 +120,33 @@ export const portfolioData = {
     },
     {
       id: 'backend',
-      title: 'Backend Development',
-      subtitle: 'Server-side APIs, middleware & stateless authentication',
+      title: 'Backend',
       items: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication'],
     },
     {
       id: 'database',
       title: 'Database',
-      subtitle: 'Relational and document data modeling',
       items: ['MongoDB', 'MySQL'],
     },
     {
       id: 'ai',
       title: 'AI & Integration',
-      subtitle: 'LLM workflows, document parsing & structured insights',
       items: [
         'Gemini API',
-        'AI Application Integration',
+        'AI Integration',
         'Prompt Engineering',
         'PDF Processing',
-        'AI-powered Analysis',
+        'AI Analysis',
       ],
     },
     {
       id: 'tools',
-      title: 'Tools & Platforms',
-      subtitle: 'Version control, API testing, cloud storage & delivery',
+      title: 'Tools & Cloud',
       items: ['Git', 'GitHub', 'Postman', 'JIRA', 'AWS S3'],
     },
     {
       id: 'additional',
-      title: 'Additional Experience',
-      subtitle: 'Enterprise e-commerce theming & progressive web capabilities',
+      title: 'E-Commerce & Web',
       items: ['Magento 2', 'Hyvä Theme', 'PHP', 'PWA Development'],
     },
   ],
@@ -222,10 +154,10 @@ export const portfolioData = {
   projects: [
     {
       id: 'resume-ai',
-      title: 'ResumeAI – AI-Powered Resume Analysis Platform',
-      category: 'Full-Stack & AI Application',
+      title: 'ResumeAI – AI Resume Analysis Platform',
+      category: 'Full-Stack & AI',
       description:
-        'An AI-powered platform that analyzes resumes against job descriptions and provides actionable career insights.',
+        'Analyzes uploaded PDF resumes against job descriptions using Gemini AI to deliver ATS scoring, skills gap analysis, personalized learning roadmaps, and interview preparation.',
       features: [
         'Resume PDF upload and parsing',
         'ATS score analysis',
@@ -255,21 +187,20 @@ export const portfolioData = {
     {
       id: 'geen-corporate',
       title: 'GEEN Corporate Website',
-      category: 'Corporate Web Application',
+      category: 'Corporate Web App',
       description:
-        'Corporate website frontend development for a Saudi Arabian client featuring modular UI components, multilingual support, Redux Toolkit state management, and dynamic REST API integration.',
+        'Multilingual corporate web platform for a Saudi Arabian client featuring modular Next.js components, Redux Toolkit state, and dynamic REST API rendering.',
       features: [
         'Responsive corporate interfaces across breakpoints',
-        'Reusable and modular React.js & Next.js UI components',
+        'Reusable React.js & Next.js UI components',
         'Multilingual website support',
-        'REST API integration for dynamic content rendering',
-        'Centralized state management with Redux Toolkit',
+        'REST API integration for dynamic content',
+        'Centralized Redux Toolkit state management',
         'Frontend performance optimization',
       ],
       technologies: [
         'React.js',
         'Next.js',
-        'JavaScript',
         'Tailwind CSS',
         'Bootstrap',
         'Redux Toolkit',
@@ -285,15 +216,15 @@ export const portfolioData = {
     {
       id: 'pulsar-measurement',
       title: 'Pulsar Measurement',
-      category: 'Magento 2 & Hyvä E-Commerce',
+      category: 'Magento 2 & Hyvä',
       description:
-        'Frontend development and customization of an e-commerce website using Magento 2 and Hyvä across product catalogues, product detail pages, homepage, and industry-specific pages.',
+        'E-commerce storefront customization using Magento 2 and Hyvä Theme across product catalogues, product detail pages, homepage, and industry-specific landing pages.',
       features: [
-        'Custom Hyvä templates, layouts, and UI components',
+        'Custom Hyvä templates, layouts, and components',
         'Responsive implementation aligned to UI designs',
-        'Product catalogue and product detail page (PDP) customization',
-        'Homepage and industry-specific landing pages',
-        'Improved frontend presentation and rendering speed',
+        'Product catalogue and PDP customization',
+        'Homepage and industry-specific pages',
+        'Improved frontend presentation and rendering',
       ],
       technologies: [
         'Magento 2',
@@ -318,25 +249,21 @@ export const portfolioData = {
       id: 'frontend-dev',
       title: 'Frontend Development',
       description: 'Building responsive, scalable, and modern interfaces.',
-      tags: ['React.js', 'Next.js', 'Tailwind CSS'],
     },
     {
       id: 'fullstack-dev',
       title: 'Full-Stack Development',
       description: 'Developing complete web applications using MERN technologies.',
-      tags: ['MongoDB', 'Express.js', 'Node.js'],
     },
     {
       id: 'api-integration',
       title: 'API Integration',
-      description: 'Connecting frontend applications with backend services and third-party APIs.',
-      tags: ['REST APIs', 'JWT', 'Redux Toolkit'],
+      description: 'Connecting frontend applications with backend and third-party APIs.',
     },
     {
       id: 'ai-apps',
       title: 'AI-Powered Applications',
-      description: 'Integrating AI APIs to build intelligent and useful applications.',
-      tags: ['Gemini API', 'PDF Parsing', 'Prompting'],
+      description: 'Integrating AI APIs to build intelligent, practical products.',
     },
   ],
 
